@@ -1,0 +1,254 @@
+!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ Наш таймер любви ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #ffe4e1, #ff99cc, #ff69b4);
+            color: #333;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .heart-bg {
+            position: absolute;
+            font-size: 35px;
+            color: rgba(255, 105, 180, 0.2);
+            animation: floatHeart 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(720deg); }
+        }
+
+        .container {
+            z-index: 1;
+            max-width: 920px;
+            padding: 40px 25px;
+            background: rgba(255,255,255,0.96);
+            border-radius: 35px;
+            box-shadow: 0 20px 45px rgba(255, 105, 180, 0.3);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            color: #ff1493;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .big-heart {
+            font-size: 110px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin: 15px 0 25px;
+            display: inline-block;
+        }
+
+        .big-heart:active { transform: scale(1.35); }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin: 25px 0 35px;
+        }
+
+        .timer-block {
+            background: #fff;
+            padding: 20px 16px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
+            min-width: 145px;
+        }
+
+        .timer-block span {
+            font-size: 4.2rem;
+            font-weight: 700;
+            color: #ff1493;
+            display: block;
+            line-height: 1;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .timer-block p {
+            font-size: 1.3rem;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .wishes {
+            margin-top: 40px;
+        }
+
+        .wishes h2 {
+            font-size: 1.6rem;
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 22px 18px;
+            border-radius: 22px;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.25);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 1.22rem;
+            line-height: 1.5;
+            color: #c71585;
+            font-weight: 500;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.35);
+        }
+
+        .card:active {
+            transform: scale(0.96);
+        }
+
+        .note {
+            margin-top: 35px;
+            font-size: 1.05rem;
+            color: #777;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 1.25rem;
+            color: #ff1493;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" style="left: 10%; animation-delay: 0s;">💗</div>
+    <div class="heart-bg" style="left: 25%; animation-delay: 4s;">❤️</div>
+    <div class="heart-bg" style="left: 45%; animation-delay: 2s;">💖</div>
+    <div class="heart-bg" style="left: 70%; animation-delay: 7s;">💕</div>
+    <div class="heart-bg" style="left: 82%; animation-delay: 1s;">❤️</div>
+
+    <div class="container">
+        <h1>❤️ Наш таймер любви ❤️</h1>
+        <p class="subtitle">С 14 сентября 2024 года</p>
+
+        <div class="big-heart" id="bigHeart">❤️</div>
+
+        <div class="timer">
+            <div class="timer-block">
+                <span id="days">000</span>
+                <p>дней</p>
+            </div>
+            <div class="timer-block">
+                <span id="hours">00</span>
+                <p>часов</p>
+            </div>
+            <div class="timer-block">
+                <span id="minutes">00</span>
+                <p>минут</p>
+            </div>
+            <div class="timer-block">
+                <span id="seconds">00</span>
+                <p>секунд</p>
+            </div>
+        </div>
+
+        <div class="wishes">
+            <h2>Мои пожелания тебе, Славяна 💕</h2>
+            <div class="cards">
+                <div class="card" onclick="launchHearts()">Пусть мы никогда не расстанемся… Всю жизнь будем только вдвоём ❤️</div>
+                <div class="card" onclick="launchHearts()">Славяна, ты — моё самое большое счастье навсегда</div>
+                <div class="card" onclick="launchHearts()">Я выбираю тебя каждую секунду этой жизни 💞</div>
+                <div class="card" onclick="launchHearts()">С тобой каждый день — это сказка, которую я не хочу заканчивать</div>
+                <div class="card" onclick="launchHearts()">Ты делаешь меня самым счастливым человеком на Земле</div>
+                <div class="card" onclick="launchHearts()">Всю жизнь хочу просыпаться рядом с тобой, моя любимая Славяна ❤️</div>
+            </div>
+        </div>
+
+        <div class="note">
+            По московскому времени • Кликай на большое ❤️ и на карточки — полетят сердечки!
+        </div>
+
+        <div class="footer">
+            Для моей самой любимой Славяны 💖<br>
+            Я люблю тебя бесконечно
+        </div>
+    </div>
+
+    <script>
+        const startTime = new Date('2024-09-14T00:00:00+03:00').getTime();
+
+        function updateTimer() {
+            const diff = Date.now() - startTime;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            let rem = diff % (1000 * 60 * 60 * 24);
+            const hours = Math.floor(rem / (1000 * 60 * 60));
+            rem %= (1000 * 60 * 60);
+            const minutes = Math.floor(rem / (1000 * 60));
+            rem %= (1000 * 60);
+            const seconds = Math.floor(rem / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        function launchHearts(count = 70) {
+            const colors = ['#ff1493', '#ff69b4', '#ff99cc', '#ffb6c1'];
+            confetti({
+                particleCount: count,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: colors,
+                shapes: ['heart']
+            });
+        }
+
+        // Большое сердце
+        document.getElementById('bigHeart').addEventListener('click', () => {
+            launchHearts(90);
+            const heart = document.getElementById('bigHeart');
+            heart.style.transform = 'scale(1.4)';
+            setTimeout(() => heart.style.transform = 'scale(1)', 180);
+        });
+
+        // Небольшой запуск при загрузке
+        setTimeout(() => launchHearts(50), 600);
+    </script>
+</body>
+</html>
