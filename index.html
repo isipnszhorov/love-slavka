@@ -5,150 +5,156 @@
     <title>❤️ Наш таймер любви ❤️</title>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap');
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Roboto', sans-serif;
-            background: linear-gradient(135deg, #ffe4e1, #ff99cc, #ff69b4);
-            color: #333;
-            text-align: center;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            position: relative;
-        }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        .heart-bg {
-            position: absolute;
-            font-size: 35px;
-            color: rgba(255, 105, 180, 0.2);
-            animation: floatHeart 20s linear infinite;
-            pointer-events: none;
-            z-index: 0;
-        }
+    html, body {
+        font-family: 'Roboto', sans-serif;
+        background: linear-gradient(135deg, #ffe4e1, #ff99cc, #ff69b4);
+        color: #333;
+        text-align: center;
+        min-height: 100vh;
+        touch-action: pan-y;               /* ← главное исправление */
+        -webkit-overflow-scrolling: touch; /* плавный скролл на iOS */
+        overscroll-behavior: none;
+    }
 
-        @keyframes floatHeart {
-            0% { transform: translateY(110vh) rotate(0deg); }
-            100% { transform: translateY(-100vh) rotate(720deg); }
-        }
+    .heart-bg {
+        position: absolute;
+        font-size: 35px;
+        color: rgba(255, 105, 180, 0.2);
+        animation: floatHeart 20s linear infinite;
+        pointer-events: none;
+        z-index: 0;
+    }
 
-        .container {
-            z-index: 1;
-            max-width: 920px;
-            padding: 40px 25px;
-            background: rgba(255,255,255,0.96);
-            border-radius: 35px;
-            box-shadow: 0 20px 45px rgba(255, 105, 180, 0.3);
-        }
+    @keyframes floatHeart {
+        0% { transform: translateY(110vh) rotate(0deg); }
+        100% { transform: translateY(-100vh) rotate(720deg); }
+    }
 
-        h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.2rem;
-            color: #ff1493;
-            margin-bottom: 10px;
-        }
+    .container {
+        z-index: 1;
+        max-width: 920px;
+        padding: 40px 25px;
+        background: rgba(255,255,255,0.96);
+        border-radius: 35px;
+        box-shadow: 0 20px 45px rgba(255, 105, 180, 0.3);
+        touch-action: auto;                /* ← разрешаем нормальное поведение внутри */
+    }
 
-        .subtitle {
-            font-size: 1.4rem;
-            color: #555;
-            margin-bottom: 25px;
-        }
+    h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.2rem;
+        color: #ff1493;
+        margin-bottom: 10px;
+    }
 
-        .big-heart {
-            font-size: 110px;
-            cursor: pointer;
-            transition: transform 0.2s;
-            margin: 15px 0 25px;
-            display: inline-block;
-        }
+    .subtitle {
+        font-size: 1.4rem;
+        color: #555;
+        margin-bottom: 25px;
+    }
 
-        .big-heart:active { transform: scale(1.35); }
+    .big-heart {
+        font-size: 110px;
+        cursor: pointer;
+        transition: transform 0.2s;
+        margin: 15px 0 25px;
+        display: inline-block;
+    }
 
-        .timer {
-            display: flex;
-            justify-content: center;
-            gap: 18px;
-            flex-wrap: wrap;
-            margin: 25px 0 35px;
-        }
+    .big-heart:active { transform: scale(1.35); }
 
-        .timer-block {
-            background: #fff;
-            padding: 20px 16px;
-            border-radius: 20px;
-            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
-            min-width: 145px;
-        }
+    .timer {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin: 25px 0 35px;
+    }
 
-        .timer-block span {
-            font-size: 4.2rem;
-            font-weight: 700;
-            color: #ff1493;
-            display: block;
-            line-height: 1;
-            font-family: 'Playfair Display', serif;
-        }
+    .timer-block {
+        background: #fff;
+        padding: 20px 16px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
+        min-width: 145px;
+    }
 
-        .timer-block p {
-            font-size: 1.3rem;
-            color: #666;
-            margin-top: 4px;
-        }
+    .timer-block span {
+        font-size: 4.2rem;
+        font-weight: 700;
+        color: #ff1493;
+        display: block;
+        line-height: 1;
+        font-family: 'Playfair Display', serif;
+    }
 
-        .wishes {
-            margin-top: 40px;
-        }
+    .timer-block p {
+        font-size: 1.3rem;
+        color: #666;
+        margin-top: 4px;
+    }
 
-        .wishes h2 {
-            font-size: 1.6rem;
-            color: #d63384;
-            margin-bottom: 20px;
-        }
+    .wishes {
+        margin-top: 40px;
+    }
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 18px;
-        }
+    .wishes h2 {
+        font-size: 1.6rem;
+        color: #d63384;
+        margin-bottom: 20px;
+    }
 
-        .card {
-            background: #fff;
-            padding: 22px 18px;
-            border-radius: 22px;
-            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.25);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            font-size: 1.22rem;
-            line-height: 1.5;
-            color: #c71585;
-            font-weight: 500;
-        }
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+    }
 
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.35);
-        }
+    .card {
+        background: #fff;
+        padding: 22px 18px;
+        border-radius: 22px;
+        box-shadow: 0 8px 25px rgba(255, 105, 180, 0.25);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        font-size: 1.22rem;
+        line-height: 1.5;
+        color: #c71585;
+        font-weight: 500;
+    }
 
-        .card:active {
-            transform: scale(0.96);
-        }
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(255, 105, 180, 0.35);
+    }
 
-        .note {
-            margin-top: 35px;
-            font-size: 1.05rem;
-            color: #777;
-        }
+    .card:active {
+        transform: scale(0.96);
+    }
 
-        .footer {
-            margin-top: 30px;
-            font-size: 1.25rem;
-            color: #ff1493;
-        }
-    </style>
+    .note {
+        margin-top: 35px;
+        font-size: 1.05rem;
+        color: #777;
+    }
+
+    .footer {
+        margin-top: 30px;
+        font-size: 1.25rem;
+        color: #ff1493;
+    }
+
+    /* Исправления для мобильного скролла */
+    canvas {
+        touch-action: none;
+        pointer-events: none;
+        z-index: 10;
+    }
+</style>
 </head>
 <body>
 
