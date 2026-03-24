@@ -1,160 +1,138 @@
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>❤️ Наш таймер любви ❤️</title>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap');
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html, body {
-        font-family: 'Roboto', sans-serif;
-        background: linear-gradient(135deg, #ffe4e1, #ff99cc, #ff69b4);
-        color: #333;
-        text-align: center;
-        min-height: 100vh;
-        touch-action: pan-y;               /* ← главное исправление */
-        -webkit-overflow-scrolling: touch; /* плавный скролл на iOS */
-        overscroll-behavior: none;
-    }
+        html, body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #ffe4e1, #ff99cc, #ff69b4);
+            color: #333;
+            text-align: center;
+            min-height: 100vh;
+            overflow-x: hidden;                    /* ← фиксит съезд влево */
+            touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: none;
+        }
 
-    .heart-bg {
-        position: absolute;
-        font-size: 35px;
-        color: rgba(255, 105, 180, 0.2);
-        animation: floatHeart 20s linear infinite;
-        pointer-events: none;
-        z-index: 0;
-    }
+        .heart-bg {
+            position: absolute;
+            font-size: 35px;
+            color: rgba(255, 105, 180, 0.2);
+            animation: floatHeart 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
 
-    @keyframes floatHeart {
-        0% { transform: translateY(110vh) rotate(0deg); }
-        100% { transform: translateY(-100vh) rotate(720deg); }
-    }
+        @keyframes floatHeart {
+            0% { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(720deg); }
+        }
 
-    .container {
-        z-index: 1;
-        max-width: 920px;
-        padding: 40px 25px;
-        background: rgba(255,255,255,0.96);
-        border-radius: 35px;
-        box-shadow: 0 20px 45px rgba(255, 105, 180, 0.3);
-        touch-action: auto;                /* ← разрешаем нормальное поведение внутри */
-    }
+        .container {
+            z-index: 1;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.96);
+            border-radius: 35px;
+            box-shadow: 0 20px 45px rgba(255, 105, 180, 0.3);
+            touch-action: auto;
+        }
 
-    h1 {
-        font-family: 'Playfair Display', serif;
-        font-size: 3.2rem;
-        color: #ff1493;
-        margin-bottom: 10px;
-    }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            color: #ff1493;
+            margin-bottom: 10px;
+        }
 
-    .subtitle {
-        font-size: 1.4rem;
-        color: #555;
-        margin-bottom: 25px;
-    }
+        .subtitle { font-size: 1.4rem; color: #555; margin-bottom: 25px; }
 
-    .big-heart {
-        font-size: 110px;
-        cursor: pointer;
-        transition: transform 0.2s;
-        margin: 15px 0 25px;
-        display: inline-block;
-    }
+        .big-heart {
+            font-size: 110px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin: 15px 0 25px;
+            display: inline-block;
+        }
 
-    .big-heart:active { transform: scale(1.35); }
+        .big-heart:active { transform: scale(1.35); }
 
-    .timer {
-        display: flex;
-        justify-content: center;
-        gap: 18px;
-        flex-wrap: wrap;
-        margin: 25px 0 35px;
-    }
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin: 25px 0 35px;
+        }
 
-    .timer-block {
-        background: #fff;
-        padding: 20px 16px;
-        border-radius: 20px;
-        box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
-        min-width: 145px;
-    }
+        .timer-block {
+            background: #fff;
+            padding: 20px 16px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
+            min-width: 145px;
+        }
 
-    .timer-block span {
-        font-size: 4.2rem;
-        font-weight: 700;
-        color: #ff1493;
-        display: block;
-        line-height: 1;
-        font-family: 'Playfair Display', serif;
-    }
+        .timer-block span {
+            font-size: 4.2rem;
+            font-weight: 700;
+            color: #ff1493;
+            display: block;
+            line-height: 1;
+            font-family: 'Playfair Display', serif;
+        }
 
-    .timer-block p {
-        font-size: 1.3rem;
-        color: #666;
-        margin-top: 4px;
-    }
+        .timer-block p { font-size: 1.3rem; color: #666; margin-top: 4px; }
 
-    .wishes {
-        margin-top: 40px;
-    }
+        .wishes { margin-top: 40px; }
+        .wishes h2 { font-size: 1.6rem; color: #d63384; margin-bottom: 20px; }
 
-    .wishes h2 {
-        font-size: 1.6rem;
-        color: #d63384;
-        margin-bottom: 20px;
-    }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
 
-    .cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 18px;
-    }
+        .card {
+            background: #fff;
+            padding: 22px 18px;
+            border-radius: 22px;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.25);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 1.22rem;
+            line-height: 1.5;
+            color: #c71585;
+            font-weight: 500;
+        }
 
-    .card {
-        background: #fff;
-        padding: 22px 18px;
-        border-radius: 22px;
-        box-shadow: 0 8px 25px rgba(255, 105, 180, 0.25);
-        transition: all 0.3s ease;
-        cursor: pointer;
-        font-size: 1.22rem;
-        line-height: 1.5;
-        color: #c71585;
-        font-weight: 500;
-    }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(255, 105, 180, 0.35); }
+        .card:active { transform: scale(0.96); }
 
-    .card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 15px 35px rgba(255, 105, 180, 0.35);
-    }
+        .note { margin-top: 35px; font-size: 1.05rem; color: #777; }
+        .footer { margin-top: 30px; font-size: 1.25rem; color: #ff1493; }
 
-    .card:active {
-        transform: scale(0.96);
-    }
-
-    .note {
-        margin-top: 35px;
-        font-size: 1.05rem;
-        color: #777;
-    }
-
-    .footer {
-        margin-top: 30px;
-        font-size: 1.25rem;
-        color: #ff1493;
-    }
-
-    /* Исправления для мобильного скролла */
-    canvas {
-        touch-action: none;
-        pointer-events: none;
-        z-index: 10;
-    }
-</style>
+        /* Фикс для конфетти */
+        canvas {
+            touch-action: none;
+            pointer-events: none;
+            z-index: 10;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
 </head>
 <body>
 
@@ -171,22 +149,10 @@
         <div class="big-heart" id="bigHeart">❤️</div>
 
         <div class="timer">
-            <div class="timer-block">
-                <span id="days">000</span>
-                <p>дней</p>
-            </div>
-            <div class="timer-block">
-                <span id="hours">00</span>
-                <p>часов</p>
-            </div>
-            <div class="timer-block">
-                <span id="minutes">00</span>
-                <p>минут</p>
-            </div>
-            <div class="timer-block">
-                <span id="seconds">00</span>
-                <p>секунд</p>
-            </div>
+            <div class="timer-block"><span id="days">000</span><p>дней</p></div>
+            <div class="timer-block"><span id="hours">00</span><p>часов</p></div>
+            <div class="timer-block"><span id="minutes">00</span><p>минут</p></div>
+            <div class="timer-block"><span id="seconds">00</span><p>секунд</p></div>
         </div>
 
         <div class="wishes">
@@ -244,7 +210,6 @@
             });
         }
 
-        // Большое сердце
         document.getElementById('bigHeart').addEventListener('click', () => {
             launchHearts(90);
             const heart = document.getElementById('bigHeart');
@@ -252,7 +217,6 @@
             setTimeout(() => heart.style.transform = 'scale(1)', 180);
         });
 
-        // Небольшой запуск при загрузке
         setTimeout(() => launchHearts(50), 600);
     </script>
 </body>
